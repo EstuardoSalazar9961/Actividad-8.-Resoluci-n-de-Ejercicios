@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Inventario</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <!-- Login Section -->
+    <section id="loginSection" class="login-section">
+      <div class="login-card">
+        <div class="login-title">LOGIN</div>
+        <form id="loginForm" style="width:100%">
+          <div class="mb-3">
+            <label for="username" class="form-label">Nombre completo</label>
+            <input type="text" class="form-control" id="username" required autocomplete="username" placeholder="mauricio salazar">
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Contraseña</label>
+            <input type="password" class="form-control" id="password" required autocomplete="current-password">
+          </div>
+          <div id="loginError" class="alert alert-danger py-2 px-3 d-none" role="alert">
+            Usuario o contraseña incorrectos.
+          </div>
+          <button type="submit" class="btn gradient-btn w-100 mt-2">Ingresar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboardSection" class="dashboard-section">
+      <!-- Barra de navegación superior -->
+      <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">InventarioTech</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item"><a class="nav-link active" href="#" id="navDashboard">Dashboard</a></li>
+              <li class="nav-item"><a class="nav-link" href="#" id="navIngreso">Ingreso de productos</a></li>
+              <li class="nav-item"><a class="nav-link" href="#" id="navReporte">Reporte de productos</a></li>
+              <li class="nav-item"><a class="nav-link" href="#" id="navDistribucion">Distribución por categorías</a></li>
+              <li class="nav-item"><a class="nav-link" href="#" id="logoutBtn">Salir</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+      <div class="container my-5">
+        <!-- Dashboard General -->
+        <div id="dashboardGeneral">
+          <h1 class="mb-4 text-center">Dashboard de Inventario</h1>
+          <div class="row mb-4">
+            <div class="col-md-4">
+              <div class="card info-card text-center mb-3">
+                <div class="card-body">
+                  <h5 class="card-title">Total de productos</h5>
+                  <p class="display-6">5</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card info-card text-center mb-3">
+                <div class="card-body">
+                  <h5 class="card-title">Productos con stock bajo</h5>
+                  <p class="display-6 text-danger">2</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card info-card text-center mb-3">
+                <div class="card-body">
+                  <h5 class="card-title">Valor total estimado</h5>
+                  <p class="display-6">$2,150</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Ingreso de productos -->
+        <div id="ingresoProductos" style="display:none;">
+          <h2 class="mb-4 text-center">Ingreso de productos</h2>
+          <form>
+            <div class="mb-3">
+              <label for="nombreProducto" class="form-label">Nombre del producto</label>
+              <input type="text" class="form-control" id="nombreProducto" required>
+            </div>
+            <div class="mb-3">
+              <label for="cantidadProducto" class="form-label">Cantidad</label>
+              <input type="number" class="form-control" id="cantidadProducto" required>
+            </div>
+            <div class="mb-3">
+              <label for="categoriaProducto" class="form-label">Categoría</label>
+              <input type="text" class="form-control" id="categoriaProducto" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Agregar producto</button>
+          </form>
+        </div>
+        <!-- Reporte de productos -->
+        <div id="reporteProductos" class="view-section">
+  <h2 class="mb-4 text-center">Reporte de Productos en Inventario</h2>
+  <div class="table-responsive card p-3 shadow-sm">
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Nombre</th>
+          <th>Cantidad</th>
+          <th>Categoría</th>
+          <th>Estado</th>
+          <th class="text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Laptop</td>
+          <td>15</td>
+          <td>Computadoras</td>
+          <td><span class="badge bg-success">En stock</span></td>
+          <td class="text-center">
+            <button class="btn btn-warning btn-sm me-1">✏️ Editar</button>
+            <button class="btn btn-danger btn-sm">🗑️ Eliminar</button>
+          </td>
+        </tr>
+        <tr>
+          <td>Mouse inalámbrico</td>
+          <td>8</td>
+          <td>Periféricos</td>
+          <td><span class="badge bg-danger">Stock bajo</span></td>
+          <td class="text-center">
+            <button class="btn btn-warning btn-sm me-1">✏️ Editar</button>
+            <button class="btn btn-danger btn-sm">🗑️ Eliminar</button>
+          </td>
+        </tr>
+        <tr>
+          <td>Memoria RAM 8GB</td>
+          <td>25</td>
+          <td>Componentes</td>
+          <td><span class="badge bg-success">En stock</span></td>
+          <td class="text-center">
+            <button class="btn btn-warning btn-sm me-1">✏️ Editar</button>
+            <button class="btn btn-danger btn-sm">🗑️ Eliminar</button>
+          </td>
+        </tr>
+        <tr>
+          <td>Disco Duro SSD 1TB</td>
+          <td>6</td>
+          <td>Componentes</td>
+          <td><span class="badge bg-danger">Stock bajo</span></td>
+          <td class="text-center">
+            <button class="btn btn-warning btn-sm me-1">✏️ Editar</button>
+            <button class="btn btn-danger btn-sm">🗑️ Eliminar</button>
+          </td>
+        </tr>
+        <tr>
+          <td>Monitor 24"</td>
+          <td>12</td>
+          <td>Periféricos</td>
+          <td><span class="badge bg-success">En stock</span></td>
+          <td class="text-center">
+            <button class="btn btn-warning btn-sm me-1">✏️ Editar</button>
+            <button class="btn btn-danger btn-sm">🗑️ Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+        <!-- Distribución por categorías -->
+        <div id="distribucionCategorias" style="display:none;">
+          <h2 class="mb-4 text-center">Distribución por categorías</h2>
+          <div class="d-flex align-items-end justify-content-center" style="height: 180px;">
+            <div class="me-4 text-center">
+              <div style="height: 120px; width: 40px; background:#0d6efd; margin-bottom: 5px; border-radius:8px;"></div>
+              <small>Computadoras</small>
+            </div>
+            <div class="me-4 text-center">
+              <div style="height: 40px; width: 40px; background:#6c757d; margin-bottom: 5px; border-radius:8px;"></div>
+              <small>Periféricos</small>
+            </div>
+            <div class="me-4 text-center">
+              <div style="height: 80px; width: 40px; background:#198754; margin-bottom: 5px; border-radius:8px;"></div>
+              <small>Componentes</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Lógica de login y cambio de vista
+      const loginSection = document.getElementById('loginSection');
+      const dashboardSection = document.getElementById('dashboardSection');
+      const loginForm = document.getElementById('loginForm');
+      const loginError = document.getElementById('loginError');
+      const logoutBtn = document.getElementById('logoutBtn');
+
+      // Simulación de usuario
+      const USER = 'mauricio salazar';
+      const PASS = '12345';
+
+      loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const username = document.getElementById('username').value.trim().toLowerCase();
+        const password = document.getElementById('password').value;
+        if (username === USER && password === PASS) {
+          loginSection.style.display = 'none';
+          dashboardSection.style.display = 'block';
+          loginError.classList.add('d-none');
+        } else {
+          loginError.classList.remove('d-none');
+        }
+      });
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          dashboardSection.style.display = 'none';
+          loginSection.style.display = 'flex';
+          loginForm.reset();
+        });
+      }
+
+      // Navegación interactiva
+      const navDashboard = document.getElementById('navDashboard');
+      const navIngreso = document.getElementById('navIngreso');
+      const navReporte = document.getElementById('navReporte');
+      const navDistribucion = document.getElementById('navDistribucion');
+      const dashboardGeneral = document.getElementById('dashboardGeneral');
+      const ingresoProductos = document.getElementById('ingresoProductos');
+      const reporteProductos = document.getElementById('reporteProductos');
+      const distribucionCategorias = document.getElementById('distribucionCategorias');
+
+      function showSection(section) {
+        dashboardGeneral.style.display = 'none';
+        ingresoProductos.style.display = 'none';
+        reporteProductos.style.display = 'none';
+        distribucionCategorias.style.display = 'none';
+        section.style.display = '';
+      }
+
+      navDashboard.addEventListener('click', function(e) {
+        e.preventDefault();
+        showSection(dashboardGeneral);
+        setActiveNav(this);
+      });
+      navIngreso.addEventListener('click', function(e) {
+        e.preventDefault();
+        showSection(ingresoProductos);
+        setActiveNav(this);
+      });
+      navReporte.addEventListener('click', function(e) {
+        e.preventDefault();
+        showSection(reporteProductos);
+        setActiveNav(this);
+      });
+      navDistribucion.addEventListener('click', function(e) {
+        e.preventDefault();
+        showSection(distribucionCategorias);
+        setActiveNav(this);
+      });
+
+      function setActiveNav(activeLink) {
+        [navDashboard, navIngreso, navReporte, navDistribucion].forEach(link => {
+          link.classList.remove('active');
+        });
+        activeLink.classList.add('active');
+      }
+
+      // Mostrar solo el dashboard al inicio
+      showSection(dashboardGeneral);
+      setActiveNav(navDashboard);
+    </script>
+    <!-- Bootstrap JS Bundle (opcional, para navbar responsive) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

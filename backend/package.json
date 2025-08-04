@@ -1,0 +1,16 @@
+{
+  "name": "proyectoinventario-backend",
+  "version": "1.0.0",
+  "description": "Backend para ProyectoInventario usando Node.js, Express y PostgreSQL",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "pg": "^8.16.3"
+  }
+}
